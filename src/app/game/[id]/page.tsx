@@ -737,11 +737,21 @@ export default function GamePage() {
     } else {
       const matchPl = roomRef.current?.players?.find((pl) => pl.userId === rp.id);
       const resolvedFullName = rp.fullName || matchPl?.fullName || undefined;
+      const resolvedCustomNick = rp.customNick || matchPl?.customNick || undefined;
+      const resolvedTag1 = rp.tag1 || rp.tag || matchPl?.tag1 || undefined;
+      const resolvedTag2 = rp.tag2 || matchPl?.tag2 || undefined;
+      const resolvedTag3 = rp.tag3 || matchPl?.tag3 || undefined;
+      let parsedColors: PlayerColors | undefined = rp.colors || undefined;
+      if (!parsedColors && matchPl?.customColors) {
+        try {
+          parsedColors = typeof matchPl.customColors === 'string' ? JSON.parse(matchPl.customColors) : (matchPl.customColors as any);
+        } catch { }
+      }
       playersRef.current.set(rp.id, {
         id: rp.id,
         username: rp.username,
         fullName: resolvedFullName,
-        customNick: rp.customNick || matchPl?.customNick || undefined,
+        customNick: resolvedCustomNick,
         avatar: rp.avatar,
         role: rp.role,
         stage: rp.stage ?? 1,
@@ -760,11 +770,11 @@ export default function GamePage() {
         jailedUntil: rp.jailedUntil,
         gun: rp.gun,
         hasAdminGun: rp.hasAdminGun,
-        tag: rp.tag || matchPl?.tag1 || undefined,
-        tag1: rp.tag1 || matchPl?.tag1 || undefined,
-        tag2: rp.tag2 || matchPl?.tag2 || undefined,
-        tag3: rp.tag3 || matchPl?.tag3 || undefined,
-        colors: rp.colors,
+        tag: resolvedTag1,
+        tag1: resolvedTag1,
+        tag2: resolvedTag2,
+        tag3: resolvedTag3,
+        colors: parsedColors,
         ropedById: rp.ropedById,
         avgInterval: 24,
         snapshots: [{ x: rp.x, y: rp.y, vx: pvx, vy: pvy, time: nowPerf }],
@@ -1501,6 +1511,7 @@ export default function GamePage() {
         if (!targetP.originalFullName) targetP.originalFullName = targetP.fullName || targetP.username;
         targetP.username = newName || targetP.username;
         targetP.fullName = newName || targetP.fullName;
+        targetP.customNick = newName || undefined;
       }
       if (isTarget) {
         const me = playersRef.current.get(myIdRef.current);
@@ -1508,6 +1519,7 @@ export default function GamePage() {
           if (!me.originalFullName) me.originalFullName = me.fullName || myFullNameRef.current || me.username;
           me.username = newName;
           me.fullName = newName;
+          me.customNick = newName;
         }
         if (newName) {
           myUsernameRef.current = newName;
@@ -2415,6 +2427,11 @@ export default function GamePage() {
           id: p.id,
           username: p.username,
           fullName: p.fullName || myEntry?.fullName || undefined,
+          customNick: p.customNick || myEntry?.customNick || undefined,
+          tag: p.tag1 || myEntry?.tag1 || undefined,
+          tag1: p.tag1 || myEntry?.tag1 || undefined,
+          tag2: p.tag2 || myEntry?.tag2 || undefined,
+          tag3: p.tag3 || myEntry?.tag3 || undefined,
           avatar: effectiveEquipped === 'cat' ? (p.avatar && p.avatar.startsWith('cat') ? p.avatar : 'cat-blue') : effectiveEquipped,
           bodyModel: effectiveEquipped,
           role: p.role,
@@ -2441,13 +2458,42 @@ export default function GamePage() {
           if (p.tag1) meP.tag1 = p.tag1;
           if (p.tag2) meP.tag2 = p.tag2;
           if (p.tag3) meP.tag3 = p.tag3;
-          if (p.tag1 || p.tag2 || p.tag3) meP.tag = p.tag1 || p.tag2 || p.tag3;
+          // Fallback ke localStorage jika di DB belum terisi
+          if (!meP.tag1) {
+            try {
+              const ls1 = window.localStorage.getItem('llys_custom_tag1');
+              if (ls1) meP.tag1 = ls1;
+            } catch { }
+          }
+          if (!meP.tag2) {
+            try {
+              const ls2 = window.localStorage.getItem('llys_custom_tag2');
+              if (ls2) meP.tag2 = ls2;
+            } catch { }
+          }
+          if (!meP.tag3) {
+            try {
+              const ls3 = window.localStorage.getItem('llys_custom_tag3');
+              if (ls3) meP.tag3 = ls3;
+            } catch { }
+          }
+          if (!meP.customNick) {
+            try {
+              const lsn = window.localStorage.getItem('llys_custom_nick');
+              if (lsn) meP.customNick = lsn;
+            } catch { }
+          }
+          meP.tag = meP.tag1 || meP.tag2 || meP.tag3 || undefined;
+          if (meP.tag1) setCurrentTag1(meP.tag1);
           if (p.customColors) {
             try {
               const parsed = typeof p.customColors === 'string' ? JSON.parse(p.customColors) : (p.customColors as any);
               meP.colors = {
                 body: parsed.body || undefined,
                 tag: parsed.tag || undefined,
+                tag1: parsed.tag1 || undefined,
+                tag2: parsed.tag2 || undefined,
+                tag3: parsed.tag3 || undefined,
                 nick: parsed.nick || undefined,
               };
             } catch { }

@@ -31,11 +31,16 @@ type WsClient = {
   roomId: string;
   userId: string;
   username: string;
+  fullName?: string;
+  customNick?: string | null;
   avatar: string;
   role: string;
   stage: number;
   tag?: string | null;
-  colors?: { body?: string; tag?: string; nick?: string } | null;
+  tag1?: string | null;
+  tag2?: string | null;
+  tag3?: string | null;
+  colors?: { body?: string; tag?: string; tag1?: string; tag2?: string; tag3?: string; nick?: string } | null;
   ropedById?: string | null;
 };
 
@@ -280,10 +285,17 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
     client.roomId = roomId;
     if (userId) client.userId = userId;
     client.username = typeof msg.username === 'string' ? msg.username : client.username || 'Player';
+    if (typeof msg.fn === 'string') client.fullName = msg.fn;
+    if (typeof msg.cn === 'string') client.customNick = msg.cn;
     client.avatar = typeof msg.avatar === 'string' ? msg.avatar : client.avatar || 'cat-orange';
     client.role = typeof msg.role === 'string' ? msg.role : client.role || 'student';
     client.stage = typeof msg.stg === 'number' ? msg.stg : typeof msg.stage === 'number' ? msg.stage : client.stage || 1;
+    if (typeof msg.tg1 === 'string') client.tag1 = msg.tg1;
+    if (typeof msg.tg2 === 'string') client.tag2 = msg.tg2;
+    if (typeof msg.tg3 === 'string') client.tag3 = msg.tg3;
     if (msg.tg === null || typeof msg.tg === 'string') client.tag = msg.tg;
+    if (!client.tag && client.tag1) client.tag = client.tag1;
+    if (!client.tag1 && client.tag) client.tag1 = client.tag;
     if (msg.cl === null || (msg.cl && typeof msg.cl === 'object')) client.colors = msg.cl as WsClient['colors'];
 
     addClientToRoom(client);
@@ -294,6 +306,8 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
       updateLivePlayerPosition(roomId, {
         userId,
         username: client.username,
+        fullName: client.fullName,
+        customNick: client.customNick,
         avatar: client.avatar,
         role: client.role,
         stage: client.stage,
@@ -304,6 +318,9 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
         facing: msg.f === -1 ? -1 : 1,
         onGround: Boolean(msg.g ?? true),
         tag: client.tag,
+        tag1: client.tag1,
+        tag2: client.tag2,
+        tag3: client.tag3,
         colors: client.colors,
         hp: typeof msg.hp === 'number' ? msg.hp : 5,
       });
@@ -347,10 +364,15 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
         t: 'peer-join',
         u: client.userId,
         un: client.username,
+        fn: client.fullName,
+        cn: client.customNick,
         av: client.avatar,
         r: client.role,
         stg: client.stage,
         tg: client.tag,
+        tg1: client.tag1,
+        tg2: client.tag2,
+        tg3: client.tag3,
         cl: client.colors,
         x: typeof msg.x === 'number' ? msg.x : 120,
         y: typeof msg.y === 'number' ? msg.y : 600,
@@ -506,6 +528,51 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
     if (msg.op === 'cmd_access' && typeof msg.targetId === 'string') {
       setRoomCmdAccess(client.roomId, msg.targetId, Boolean(msg.value));
     }
+    if (msg.op === 'cosmetics' && typeof msg.targetId === 'string') {
+      const live = getLiveRoomPositions(client.roomId);
+      const entry = live.get(msg.targetId);
+      if (entry) {
+        if (typeof msg.tag1 === 'string' || msg.tag1 === null) entry.tag1 = msg.tag1 || undefined;
+        if (typeof msg.tag2 === 'string' || msg.tag2 === null) entry.tag2 = msg.tag2 || undefined;
+        if (typeof msg.tag3 === 'string' || msg.tag3 === null) entry.tag3 = msg.tag3 || undefined;
+        if (typeof msg.tag === 'string' || msg.tag === null) entry.tag = msg.tag || entry.tag1;
+        if (msg.colors && typeof msg.colors === 'object') {
+          entry.colors = { ...(entry.colors ?? {}), ...(msg.colors as any) };
+        }
+      }
+      const roomClients = getHub().rooms.get(client.roomId);
+      if (roomClients) {
+        for (const c of roomClients.values()) {
+          if (c.userId === msg.targetId) {
+            if (typeof msg.tag1 === 'string' || msg.tag1 === null) c.tag1 = msg.tag1 || undefined;
+            if (typeof msg.tag2 === 'string' || msg.tag2 === null) c.tag2 = msg.tag2 || undefined;
+            if (typeof msg.tag3 === 'string' || msg.tag3 === null) c.tag3 = msg.tag3 || undefined;
+            if (typeof msg.tag === 'string' || msg.tag === null) c.tag = msg.tag || c.tag1;
+            if (msg.colors && typeof msg.colors === 'object') {
+              c.colors = { ...(c.colors ?? {}), ...(msg.colors as any) };
+            }
+          }
+        }
+      }
+    }
+    if (msg.op === 'change_nick' && typeof msg.targetId === 'string') {
+      const live = getLiveRoomPositions(client.roomId);
+      const entry = live.get(msg.targetId);
+      const val = typeof msg.value === 'string' ? msg.value.trim() : undefined;
+      if (entry) {
+        entry.customNick = val || undefined;
+        if (val) entry.fullName = val;
+      }
+      const roomClients = getHub().rooms.get(client.roomId);
+      if (roomClients) {
+        for (const c of roomClients.values()) {
+          if (c.userId === msg.targetId) {
+            c.customNick = val || undefined;
+            if (val) c.fullName = val;
+          }
+        }
+      }
+    }
     // rope_all_clear: server ikut melepas tali di live-state & connection semua client
     // supaya snapshot/heartbeat berikutnya tidak mengembalikan tali yang sudah dilepas.
     if (msg.op === 'rope_all_clear') {
@@ -573,10 +640,23 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
     const hp = typeof msg.hp === 'number' ? msg.hp : undefined;
     const stage = typeof msg.stg === 'number' ? msg.stg : typeof msg.stage === 'number' ? msg.stage : client.stage;
     client.stage = stage;
+    if (typeof msg.fn === 'string') client.fullName = msg.fn;
+    if (typeof msg.cn === 'string') client.customNick = msg.cn;
+    if (typeof msg.tg1 === 'string') client.tag1 = msg.tg1;
+    if (typeof msg.tg2 === 'string') client.tag2 = msg.tg2;
+    if (typeof msg.tg3 === 'string') client.tag3 = msg.tg3;
+    if (msg.tg === null || typeof msg.tg === 'string') client.tag = msg.tg;
+    if (!client.tag && client.tag1) client.tag = client.tag1;
+    if (!client.tag1 && client.tag) client.tag1 = client.tag;
+    if (msg.cl === null || (msg.cl && typeof msg.cl === 'object')) {
+      client.colors = msg.cl as WsClient['colors'];
+    }
 
     const updated = updateLivePlayerPosition(client.roomId, {
       userId: client.userId,
       username: client.username,
+      fullName: client.fullName,
+      customNick: client.customNick,
       avatar: client.avatar,
       role: client.role,
       stage,
@@ -590,11 +670,11 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
       deathStartedAt,
       burnUntil,
       hp,
-      tag: msg.tg === null || typeof msg.tg === 'string' ? (client.tag = msg.tg) : client.tag,
-      colors:
-        msg.cl === null || (msg.cl && typeof msg.cl === 'object')
-          ? (client.colors = msg.cl as WsClient['colors'])
-          : client.colors,
+      tag: client.tag,
+      tag1: client.tag1,
+      tag2: client.tag2,
+      tag3: client.tag3,
+      colors: client.colors,
     });
     if (!updated) return;
 
@@ -604,6 +684,8 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
         t: 'm',
         u: client.userId,
         un: client.username,
+        fn: client.fullName,
+        cn: client.customNick,
         av: client.avatar,
         r: client.role,
         stg: stage,
@@ -619,6 +701,9 @@ function handleIncomingMessage(client: WsClient, rawText: string) {
         hp,
         ts: typeof msg.ts === 'number' ? msg.ts : Date.now(),
         tg: client.tag,
+        tg1: client.tag1,
+        tg2: client.tag2,
+        tg3: client.tag3,
         cl: client.colors,
       },
       client.userId,

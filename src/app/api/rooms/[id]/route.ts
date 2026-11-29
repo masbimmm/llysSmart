@@ -111,6 +111,11 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
         lastX: live?.x ?? pl.lastX,
         lastY: live?.y ?? pl.lastY,
         lastFacing: live?.facing ?? pl.lastFacing,
+        tag: live?.tag ?? pl.tag1,
+        tag1: live?.tag1 ?? pl.tag1,
+        tag2: live?.tag2 ?? pl.tag2,
+        tag3: live?.tag3 ?? pl.tag3,
+        customNick: live?.customNick ?? pl.customNick,
       };
     });
     room = { ...room, players: enrichedPlayers };
@@ -163,6 +168,11 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
         totalStars: user.totalStars,
         unlockedBodies: user.unlockedBodies ? JSON.parse(user.unlockedBodies) : ['cat'],
         equippedBody: effectiveEquipped,
+        customNick: user.customNick ?? null,
+        tag1: user.tag1 ?? null,
+        tag2: user.tag2 ?? null,
+        tag3: user.tag3 ?? null,
+        customColors: user.customColors ?? null,
       },
       shopPrices: await getLiveShopPrices(),
       room,

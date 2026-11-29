@@ -1806,7 +1806,7 @@ function drawCat(
   // tag1 (posisi 1, paling bawah langsung di atas nick)
   // nick / nama lengkap
   // karakter
-  const t1 = hazard?.tag1?.trim() || (!hazard?.tag2 && !hazard?.tag3 && hazard?.tag ? hazard.tag.trim() : '');
+  const t1 = hazard?.tag1?.trim() || hazard?.tag?.trim() || '';
   const t2 = hazard?.tag2?.trim() || '';
   const t3 = hazard?.tag3?.trim() || '';
 

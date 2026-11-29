@@ -2,6 +2,7 @@ export type LivePlayerState = {
   userId: string;
   username: string;
   fullName?: string;
+  customNick?: string | null;
   avatar: string;
   role: string;
   stage?: number;
@@ -15,7 +16,10 @@ export type LivePlayerState = {
   deathStartedAt?: number;
   burnUntil?: number;
   tag?: string | null;
-  colors?: { body?: string; tag?: string; nick?: string } | null;
+  tag1?: string | null;
+  tag2?: string | null;
+  tag3?: string | null;
+  colors?: { body?: string; tag?: string; tag1?: string; tag2?: string; tag3?: string; nick?: string } | null;
   ropedById?: string | null;
   hp?: number;
   updatedAt: number;
