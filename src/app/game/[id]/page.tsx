@@ -901,11 +901,16 @@ export default function GamePage() {
         if (me.hasAdminGun && me.gun) {
           me.blasterAmmo = Infinity;
           me.blasterUntil = undefined;
+        } else if ((me.blasterAmmo ?? 0) > 0) {
+          if (me.blasterUntil && me.blasterUntil <= Date.now()) {
+            me.blasterUntil = undefined;
+          }
         } else {
           me.gun = null;
           me.blasterAmmo = 0;
           me.blasterUntil = undefined;
         }
+        setAmmoCount(me.hasAdminGun && me.gun ? Infinity : (me.blasterAmmo ?? 0));
       } else if (me.isDying) {
         // Pindah stage tanpa respawn eksplisit (misalnya ditarik tali admin lintas stage):
         // pastikan state death di-reset supaya tidak infinite respawn.
@@ -1681,14 +1686,12 @@ export default function GamePage() {
     if (!me || exitNoticeRef.current || roomRef.current?.status === 'paused') return;
     const now = Date.now();
     const ammo = me.blasterAmmo ?? 0;
-    const until = me.blasterUntil ?? 0;
-    if (!me.hasAdminGun && until > 0 && until <= now) {
-      me.gun = null;
-      me.blasterAmmo = 0;
-      setAmmoCount(0);
-      return;
-    }
     if (ammo <= 0) {
+      if (!me.hasAdminGun) {
+        me.gun = null;
+        me.blasterAmmo = 0;
+        setAmmoCount(0);
+      }
       return;
     }
     const gunSpec = me.gun ? WEAPONS[me.gun as keyof typeof WEAPONS] : undefined;
@@ -3304,7 +3307,9 @@ export default function GamePage() {
               soundEngine.playPowerUp();
               const meNow = playersRef.current.get(myIdRef.current);
               if (!meNow?.hasAdminGun) {
-                setAmmoCount(10);
+                const filledAmmo = meNow?.blasterAmmo ?? 10;
+                setAmmoCount(filledAmmo);
+                showBanner(`⚡ Peluru Blaster terisi! (${filledAmmo === Infinity ? '∞' : filledAmmo} peluru)`, 2500);
               }
             },
             onRespawn: (p) => {
@@ -3327,6 +3332,7 @@ export default function GamePage() {
                     onGround: p.onGround,
                     isDying: false,
                     hp: 5,
+                    gun: p.gun ?? undefined,
                     tag: p.tag,
                     tag1: p.tag1,
                     tag2: p.tag2,
@@ -3335,7 +3341,6 @@ export default function GamePage() {
                     colors: p.colors,
                   });
                 }
-                showBanner('⚡ Peluru Blaster terisi! (10 peluru)', 2500);
                 const newAmmo = p.hasAdminGun && p.gun ? Infinity : (p.blasterAmmo ?? 0);
                 setAmmoCount(newAmmo);
                 if (previewBodyRef.current || previewTag1Ref.current || previewColorsRef.current) {

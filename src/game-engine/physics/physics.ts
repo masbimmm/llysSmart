@@ -114,6 +114,11 @@ function respawnToStart(p: Player, onRespawn?: (p: Player) => void) {
   if (p.hasAdminGun && p.gun) {
     p.blasterAmmo = Infinity;
     p.blasterUntil = undefined;
+  } else if ((p.blasterAmmo ?? 0) > 0) {
+    // Pertahankan sisa peluru & senjata terakhir saat respawn (hilang hanya saat habis atau rejoin)
+    if (p.blasterUntil && p.blasterUntil <= Date.now()) {
+      p.blasterUntil = undefined;
+    }
   } else {
     p.gun = null;
     p.blasterAmmo = 0;

@@ -209,6 +209,7 @@ export const STAGE1_PLATFORMS: Platform[] = [
   { x: 940, y: 390, w: 400, h: 22, type: 'roof' },
   { x: 1060, y: 285, w: 160, h: 22, type: 'roof' },
   { x: 1440, y: 640, w: 200, h: 26, type: 'wood' },
+  { x: 1510, y: 618, w: 64, h: 22, type: 'bounce' },
   { x: 1700, y: 570, w: 230, h: 28, type: 'grass' },
   { x: 1980, y: 650, w: 210, h: 28, type: 'grass' },
   { x: 1980, y: 460, w: 190, h: 26, type: 'wood' },
@@ -217,16 +218,21 @@ export const STAGE1_PLATFORMS: Platform[] = [
   { x: 2260, y: 710, w: 170, h: 28, type: 'stone' },
   { x: 2470, y: 620, w: 200, h: 28, type: 'grass' },
   { x: 2720, y: 540, w: 200, h: 28, type: 'grass' },
+  { x: 2785, y: 518, w: 64, h: 22, type: 'bounce' },
   { x: 2740, y: 370, w: 210, h: 28, type: 'stone' },
   { x: 2990, y: 280, w: 220, h: 28, type: 'grass' },
   { x: 3180, y: 700, w: 220, h: 28, type: 'stone' },
   { x: 3420, y: 610, w: 210, h: 26, type: 'wood' },
   { x: 3650, y: 620, w: 230, h: 28, type: 'stone' },
+  { x: 3760, y: 596, w: 80, h: 24, type: 'fan', moveRange: 340 },
   { x: 3780, y: 350, w: 220, h: 28, type: 'roof' },
   { x: 4180, y: 670, w: 220, h: 28, type: 'grass' },
+  { x: 4260, y: 648, w: 64, h: 22, type: 'bounce' },
   { x: 4440, y: 540, w: 230, h: 28, type: 'stone' },
   { x: 4720, y: 640, w: 210, h: 28, type: 'wood' },
+  { x: 4790, y: 618, w: 64, h: 22, type: 'bounce' },
   { x: 4820, y: 450, w: 210, h: 28, type: 'grass' },
+  { x: 4950, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5020, y: 680, w: 460, h: 32, type: 'stone' },
 ];
 
@@ -296,7 +302,9 @@ export const STAGE2_PLATFORMS: Platform[] = [
   { x: 4940, y: 460, w: 220, h: 26, type: 'stone' },
   { x: 4620, y: 794, w: 80, h: 26, type: 'fire' },
   { x: 4860, y: 798, w: 64, h: 22, type: 'bounce' },
+  { x: 5040, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
   { x: 5180, y: 520, w: 280, h: 26, type: 'roof' },
 ];
 
@@ -358,7 +366,9 @@ export const STAGE3_PLATFORMS: Platform[] = [
   { x: 4520, y: 796, w: 84, h: 24, type: 'fan', moveRange: 500 },
   { x: 4480, y: 370, w: 240, h: 28, type: 'grass' },
   { x: 4780, y: 480, w: 220, h: 26, type: 'stone' },
+  { x: 4980, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5060, y: 680, w: 420, h: 32, type: 'stone' },
+  { x: 5160, y: 658, w: 64, h: 22, type: 'bounce' },
   { x: 5140, y: 510, w: 260, h: 26, type: 'roof' },
 ];
 
@@ -390,30 +400,38 @@ export const STAGE4_PLATFORMS: Platform[] = [
   { x: 0, y: 820, w: 5600, h: 280, type: 'ground' },
   { x: 40, y: 710, w: 220, h: 28, type: 'grass' },
   { x: 300, y: 650, w: 180, h: 26, type: 'grass' },
+  { x: 360, y: 628, w: 64, h: 22, type: 'bounce' },
   { x: 540, y: 798, w: 70, h: 22, type: 'bounce' },
   { x: 500, y: 460, w: 240, h: 26, type: 'stone' },
   { x: 790, y: 540, w: 200, h: 26, type: 'grass' },
   { x: 1040, y: 640, w: 180, h: 26, type: 'wood' },
+  { x: 1100, y: 618, w: 64, h: 22, type: 'bounce' },
   { x: 1280, y: 798, w: 70, h: 22, type: 'bounce' },
   { x: 1240, y: 430, w: 240, h: 26, type: 'roof' },
   { x: 1540, y: 520, w: 210, h: 26, type: 'grass' },
   { x: 1800, y: 620, w: 190, h: 26, type: 'stone' },
+  { x: 1860, y: 598, w: 64, h: 22, type: 'bounce' },
   { x: 2040, y: 798, w: 70, h: 22, type: 'bounce' },
   { x: 2000, y: 410, w: 250, h: 26, type: 'roof' },
   { x: 2310, y: 510, w: 210, h: 26, type: 'grass' },
   { x: 2570, y: 610, w: 190, h: 26, type: 'wood' },
+  { x: 2630, y: 588, w: 64, h: 22, type: 'bounce' },
   { x: 2820, y: 798, w: 70, h: 22, type: 'bounce' },
   { x: 2780, y: 390, w: 250, h: 26, type: 'stone' },
   { x: 3090, y: 490, w: 210, h: 26, type: 'grass' },
   { x: 3350, y: 590, w: 190, h: 26, type: 'roof' },
+  { x: 3410, y: 568, w: 64, h: 22, type: 'bounce' },
   { x: 3600, y: 798, w: 70, h: 22, type: 'bounce' },
   { x: 3560, y: 370, w: 260, h: 26, type: 'grass' },
   { x: 3880, y: 480, w: 210, h: 26, type: 'wood' },
   { x: 4140, y: 590, w: 200, h: 26, type: 'stone' },
+  { x: 4210, y: 568, w: 64, h: 22, type: 'bounce' },
   { x: 4400, y: 798, w: 70, h: 22, type: 'bounce' },
+  { x: 4480, y: 796, w: 80, h: 24, type: 'fan', moveRange: 480 },
   { x: 4360, y: 380, w: 240, h: 26, type: 'roof' },
   { x: 4660, y: 500, w: 210, h: 26, type: 'grass' },
   { x: 4920, y: 620, w: 190, h: 26, type: 'stone' },
+  { x: 4980, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5140, y: 680, w: 380, h: 32, type: 'stone' },
 ];
 
@@ -463,6 +481,7 @@ export const STAGE5_PLATFORMS: Platform[] = [
   { x: 4180, y: 640, w: 220, h: 28, type: 'stone' },
   { x: 4460, y: 550, w: 190, h: 26, type: 'moving', baseX: 4460, baseY: 550, moveAxis: 'x', moveRange: 130, moveSpeed: 0.0024, movePhase: 0 },
   { x: 4720, y: 460, w: 220, h: 26, type: 'stone' },
+  { x: 4950, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5020, y: 680, w: 460, h: 32, type: 'stone' },
   { x: 5120, y: 520, w: 260, h: 26, type: 'roof' },
 ];
@@ -498,16 +517,19 @@ export const STAGE5_QBLOCK_SPOTS: { x: number; y: number }[] = [
 export const STAGE6_PLATFORMS: Platform[] = [
   { x: 0, y: 820, w: 5600, h: 280, type: 'ground' },
   { x: 40, y: 710, w: 220, h: 28, type: 'stone' },
+  { x: 180, y: 688, w: 64, h: 22, type: 'bounce' },
   { x: 300, y: 630, w: 170, h: 26, type: 'fire' },
   { x: 520, y: 560, w: 190, h: 26, type: 'stone' },
   { x: 760, y: 640, w: 160, h: 24, type: 'moving', baseX: 760, baseY: 640, moveAxis: 'x', moveRange: 130, moveSpeed: 0.0022, movePhase: 0 },
   { x: 970, y: 500, w: 320, h: 22, type: 'fire' },
   { x: 960, y: 370, w: 360, h: 22, type: 'roof' },
   { x: 1060, y: 250, w: 170, h: 22, type: 'roof' },
-  { x: 900, y: 798, w: 64, h: 22, type: 'bounce' },
+  { x: 900, y: 796, w: 80, h: 24, type: 'fan', moveRange: 580 },
   { x: 1360, y: 450, w: 160, h: 24, type: 'moving', baseX: 1360, baseY: 450, moveAxis: 'y', moveRange: 140, moveSpeed: 0.0025, movePhase: 1.57 },
+  { x: 1580, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 1570, y: 620, w: 150, h: 24, type: 'crumble' },
   { x: 1770, y: 540, w: 180, h: 24, type: 'stone' },
+  { x: 1830, y: 518, w: 64, h: 22, type: 'bounce' },
   { x: 2000, y: 460, w: 160, h: 24, type: 'fire' },
   { x: 1740, y: 310, w: 200, h: 24, type: 'roof' },
   { x: 1860, y: 794, w: 140, h: 26, type: 'fire' },
@@ -517,19 +539,22 @@ export const STAGE6_PLATFORMS: Platform[] = [
   { x: 2830, y: 470, w: 200, h: 24, type: 'fire' },
   { x: 3080, y: 390, w: 180, h: 24, type: 'stone' },
   { x: 2800, y: 794, w: 150, h: 26, type: 'fire' },
-  { x: 3050, y: 798, w: 64, h: 22, type: 'bounce' },
+  { x: 3050, y: 796, w: 80, h: 24, type: 'fan', moveRange: 460 },
   { x: 3320, y: 660, w: 260, h: 28, type: 'stone' },
   { x: 3640, y: 570, w: 170, h: 24, type: 'moving', baseX: 3640, baseY: 570, moveAxis: 'y', moveRange: 140, moveSpeed: 0.0026, movePhase: 1.0 },
   { x: 3880, y: 480, w: 200, h: 24, type: 'fire' },
   { x: 4130, y: 390, w: 190, h: 24, type: 'stone' },
   { x: 3740, y: 794, w: 160, h: 26, type: 'fire' },
-  { x: 4000, y: 798, w: 64, h: 22, type: 'bounce' },
+  { x: 4000, y: 796, w: 80, h: 24, type: 'fan', moveRange: 460 },
+  { x: 4320, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 4380, y: 640, w: 220, h: 28, type: 'stone' },
   { x: 4660, y: 540, w: 180, h: 24, type: 'moving', baseX: 4660, baseY: 540, moveAxis: 'x', moveRange: 150, moveSpeed: 0.0024, movePhase: 0 },
   { x: 4920, y: 440, w: 200, h: 24, type: 'fire' },
   { x: 4600, y: 794, w: 160, h: 26, type: 'fire' },
   { x: 4840, y: 798, w: 64, h: 22, type: 'bounce' },
+  { x: 5040, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
   { x: 5180, y: 520, w: 280, h: 26, type: 'roof' },
 ];
 
@@ -580,6 +605,7 @@ export const STAGE7_PLATFORMS: Platform[] = [
   { x: 4410, y: 400, w: 200, h: 24, type: 'crumble' },
   { x: 4670, y: 510, w: 220, h: 26, type: 'wood' },
   { x: 4950, y: 610, w: 200, h: 26, type: 'wood' },
+  { x: 5050, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'wood' },
 ];
 
@@ -628,7 +654,9 @@ export const STAGE8_PLATFORMS: Platform[] = [
   { x: 4280, y: 620, w: 220, h: 26, type: 'conveyor', conveyorDir: -1 },
   { x: 4560, y: 520, w: 190, h: 24, type: 'moving', baseX: 4560, baseY: 520, moveAxis: 'x', moveRange: 130, moveSpeed: 0.0024, movePhase: 0 },
   { x: 4810, y: 430, w: 220, h: 26, type: 'conveyor', conveyorDir: 1 },
+  { x: 5010, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5080, y: 680, w: 440, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE8_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -676,7 +704,9 @@ export const STAGE9_PLATFORMS: Platform[] = [
   { x: 4200, y: 510, w: 190, h: 26, type: 'crumble' },
   { x: 4450, y: 600, w: 210, h: 26, type: 'conveyor', conveyorDir: 1, conveyorSpeed: 3.0 },
   { x: 4720, y: 490, w: 200, h: 26, type: 'crumble' },
+  { x: 4950, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5020, y: 680, w: 460, h: 32, type: 'stone' },
+  { x: 5210, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE9_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -728,7 +758,9 @@ export const STAGE10_PLATFORMS: Platform[] = [
   // Landasan pendaratan akhir
   { x: 4620, y: 520, w: 260, h: 28, type: 'roof' },
   { x: 4940, y: 620, w: 260, h: 28, type: 'stone' },
+  { x: 5050, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'stone' },
+  { x: 5160, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE10_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -772,6 +804,7 @@ export const STAGE11_PLATFORMS: Platform[] = [
   // AWAN PETIR 2
   { x: 1250, y: 480, w: 150, h: 36, type: 'thunder' },
   { x: 1180, y: 796, w: 76, h: 24, type: 'fan', moveRange: 480 },
+  { x: 1470, y: 796, w: 80, h: 24, type: 'fan', moveRange: 480 },
   { x: 1460, y: 390, w: 210, h: 26, type: 'stone' },
   { x: 1730, y: 490, w: 190, h: 26, type: 'moving', baseX: 1730, baseY: 490, moveAxis: 'y', moveRange: 130, moveSpeed: 0.0024, movePhase: 1.0 },
   // AWAN PETIR 3
@@ -790,9 +823,12 @@ export const STAGE11_PLATFORMS: Platform[] = [
   // AWAN PETIR 6
   { x: 4230, y: 380, w: 160, h: 36, type: 'thunder' },
   { x: 4160, y: 796, w: 76, h: 24, type: 'fan', moveRange: 500 },
+  { x: 4460, y: 796, w: 80, h: 24, type: 'fan', moveRange: 520 },
   { x: 4450, y: 330, w: 220, h: 26, type: 'stone' },
   { x: 4730, y: 450, w: 200, h: 26, type: 'moving', baseX: 4730, baseY: 450, moveAxis: 'y', moveRange: 140, moveSpeed: 0.0025, movePhase: 0.5 },
+  { x: 4970, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5040, y: 680, w: 440, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE11_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -840,7 +876,9 @@ export const STAGE12_PLATFORMS: Platform[] = [
   { x: 4240, y: 610, w: 190, h: 24, type: 'moving', baseX: 4240, baseY: 610, moveAxis: 'y', moveRange: 140, moveSpeed: 0.0026, movePhase: 1.5 },
   { x: 4490, y: 500, w: 220, h: 26, type: 'conveyor', conveyorDir: -1, conveyorSpeed: 3.0 },
   { x: 4770, y: 410, w: 200, h: 24, type: 'crumble' },
+  { x: 4970, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5040, y: 680, w: 440, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE12_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -888,7 +926,9 @@ export const STAGE13_PLATFORMS: Platform[] = [
   { x: 4270, y: 580, w: 190, h: 24, type: 'moving', baseX: 4270, baseY: 580, moveAxis: 'x', moveRange: 140, moveSpeed: 0.0026, movePhase: 0 },
   { x: 4520, y: 480, w: 210, h: 26, type: 'stone' },
   { x: 4790, y: 390, w: 200, h: 24, type: 'crumble' },
+  { x: 4970, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5040, y: 680, w: 440, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE13_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -918,25 +958,32 @@ export const STAGE13_QBLOCK_SPOTS: { x: number; y: number }[] = [
 export const STAGE14_PLATFORMS: Platform[] = [
   { x: 0, y: 820, w: 5600, h: 280, type: 'ground' },
   { x: 40, y: 710, w: 220, h: 28, type: 'stone' },
+  { x: 180, y: 688, w: 64, h: 22, type: 'bounce' },
   { x: 300, y: 630, w: 170, h: 24, type: 'fire' },
   { x: 530, y: 550, w: 180, h: 24, type: 'crumble' },
+  { x: 780, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 770, y: 640, w: 160, h: 24, type: 'moving', baseX: 770, baseY: 640, moveAxis: 'x', moveRange: 130, moveSpeed: 0.0024, movePhase: 0 },
   { x: 990, y: 510, w: 220, h: 26, type: 'fire' },
+  { x: 1280, y: 796, w: 80, h: 24, type: 'fan', moveRange: 460 },
   { x: 1260, y: 420, w: 190, h: 24, type: 'crumble' },
   { x: 1520, y: 520, w: 180, h: 24, type: 'moving', baseX: 1520, baseY: 520, moveAxis: 'y', moveRange: 140, moveSpeed: 0.0026, movePhase: 1.0 },
   { x: 1760, y: 410, w: 210, h: 26, type: 'fire' },
   { x: 2040, y: 500, w: 180, h: 24, type: 'crumble' },
+  { x: 2230, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 2290, y: 600, w: 220, h: 26, type: 'stone' },
   { x: 2570, y: 500, w: 180, h: 24, type: 'moving', baseX: 2570, baseY: 500, moveAxis: 'x', moveRange: 140, moveSpeed: 0.0025, movePhase: 0 },
   { x: 2820, y: 400, w: 210, h: 26, type: 'fire' },
   { x: 3090, y: 490, w: 180, h: 24, type: 'crumble' },
+  { x: 3280, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 3340, y: 590, w: 220, h: 26, type: 'stone' },
   { x: 3620, y: 490, w: 180, h: 24, type: 'moving', baseX: 3620, baseY: 490, moveAxis: 'y', moveRange: 140, moveSpeed: 0.0027, movePhase: 1.5 },
   { x: 3870, y: 390, w: 210, h: 26, type: 'fire' },
   { x: 4140, y: 490, w: 180, h: 24, type: 'crumble' },
+  { x: 4330, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 4390, y: 590, w: 220, h: 26, type: 'stone' },
   { x: 4670, y: 490, w: 180, h: 24, type: 'moving', baseX: 4670, baseY: 490, moveAxis: 'x', moveRange: 140, moveSpeed: 0.0026, movePhase: 0 },
   { x: 4920, y: 390, w: 210, h: 26, type: 'fire' },
+  { x: 5050, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'stone' },
 ];
 
@@ -968,24 +1015,34 @@ export const STAGE15_PLATFORMS: Platform[] = [
   { x: 0, y: 820, w: 5600, h: 280, type: 'ground' },
   { x: 40, y: 710, w: 220, h: 28, type: 'stone' },
   { x: 300, y: 640, w: 180, h: 26, type: 'fire' },
+  { x: 560, y: 796, w: 80, h: 24, type: 'fan', moveRange: 360 },
   { x: 540, y: 560, w: 150, h: 24, type: 'moving', baseX: 540, baseY: 560, moveAxis: 'x', moveRange: 140, moveSpeed: 0.0026, movePhase: 0 },
   { x: 790, y: 470, w: 200, h: 26, type: 'fire' },
   { x: 1060, y: 570, w: 150, h: 24, type: 'moving', baseX: 1060, baseY: 570, moveAxis: 'y', moveRange: 150, moveSpeed: 0.0028, movePhase: 1.0 },
   { x: 1300, y: 460, w: 210, h: 26, type: 'fire' },
+  { x: 1600, y: 796, w: 80, h: 24, type: 'fan', moveRange: 500 },
   { x: 1580, y: 370, w: 170, h: 24, type: 'crumble' },
   { x: 1840, y: 480, w: 200, h: 26, type: 'fire' },
+  { x: 2140, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 2120, y: 580, w: 150, h: 24, type: 'moving', baseX: 2120, baseY: 580, moveAxis: 'x', moveRange: 150, moveSpeed: 0.0027, movePhase: 0.5 },
   { x: 2370, y: 470, w: 210, h: 26, type: 'fire' },
+  { x: 2670, y: 796, w: 80, h: 24, type: 'fan', moveRange: 500 },
   { x: 2650, y: 370, w: 170, h: 24, type: 'crumble' },
   { x: 2900, y: 480, w: 200, h: 26, type: 'fire' },
   { x: 3180, y: 580, w: 150, h: 24, type: 'moving', baseX: 3180, baseY: 580, moveAxis: 'y', moveRange: 150, moveSpeed: 0.0029, movePhase: 1.5 },
+  { x: 3480, y: 796, w: 80, h: 24, type: 'fan', moveRange: 440 },
   { x: 3430, y: 470, w: 210, h: 26, type: 'fire' },
+  { x: 3730, y: 796, w: 80, h: 24, type: 'fan', moveRange: 500 },
   { x: 3710, y: 370, w: 170, h: 24, type: 'crumble' },
   { x: 3960, y: 480, w: 200, h: 26, type: 'fire' },
+  { x: 4260, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 4240, y: 580, w: 150, h: 24, type: 'moving', baseX: 4240, baseY: 580, moveAxis: 'x', moveRange: 150, moveSpeed: 0.0028, movePhase: 0 },
   { x: 4490, y: 470, w: 210, h: 26, type: 'fire' },
+  { x: 4790, y: 796, w: 80, h: 24, type: 'fan', moveRange: 500 },
   { x: 4770, y: 370, w: 170, h: 24, type: 'crumble' },
+  { x: 4970, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5040, y: 680, w: 440, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE15_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -1046,7 +1103,9 @@ export const STAGE16_PLATFORMS: Platform[] = [
   // Pendaratan akhir
   { x: 4620, y: 480, w: 220, h: 28, type: 'crumble' },
   { x: 4920, y: 580, w: 220, h: 28, type: 'stone' },
+  { x: 5050, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'stone' },
+  { x: 5160, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE16_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -1094,7 +1153,9 @@ export const STAGE17_PLATFORMS: Platform[] = [
   { x: 4280, y: 560, w: 170, h: 24, type: 'moving', baseX: 4280, baseY: 560, moveAxis: 'x', moveRange: 150, moveSpeed: 0.003, movePhase: 0 },
   { x: 4530, y: 460, w: 210, h: 26, type: 'conveyor', conveyorDir: -1, conveyorSpeed: 3.8 },
   { x: 4810, y: 360, w: 180, h: 24, type: 'crumble' },
+  { x: 4970, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5040, y: 680, w: 440, h: 32, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
 ];
 
 export const STAGE17_QBLOCK_SPOTS: { x: number; y: number }[] = [
@@ -1156,6 +1217,7 @@ export const STAGE18_PLATFORMS: Platform[] = [
   { x: 4500, y: 420, w: 150, h: 24, type: 'crumble' },
   { x: 4720, y: 510, w: 150, h: 24, type: 'crumble' },
   { x: 4940, y: 600, w: 180, h: 26, type: 'stone' },
+  { x: 5050, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5120, y: 680, w: 400, h: 32, type: 'stone' },
 ];
 
@@ -1189,27 +1251,38 @@ export const STAGE18_QBLOCK_SPOTS: { x: number; y: number }[] = [
 export const STAGE19_PLATFORMS: Platform[] = [
   { x: 0, y: 820, w: 5600, h: 280, type: 'ground' },
   { x: 40, y: 710, w: 220, h: 28, type: 'fire' },
+  { x: 280, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 300, y: 630, w: 160, h: 24, type: 'crumble' },
   { x: 520, y: 550, w: 180, h: 26, type: 'fire' },
+  { x: 780, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 760, y: 640, w: 160, h: 24, type: 'moving', baseX: 760, baseY: 640, moveAxis: 'x', moveRange: 150, moveSpeed: 0.003, movePhase: 0 },
   { x: 980, y: 510, w: 280, h: 22, type: 'fire' },
+  { x: 1000, y: 796, w: 80, h: 24, type: 'fan', moveRange: 600 },
   { x: 960, y: 370, w: 320, h: 22, type: 'stone' },
   { x: 1060, y: 240, w: 160, h: 22, type: 'stone' },
   { x: 1360, y: 440, w: 150, h: 24, type: 'moving', baseX: 1360, baseY: 440, moveAxis: 'y', moveRange: 150, moveSpeed: 0.0032, movePhase: 1.57 },
+  { x: 1560, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 1580, y: 620, w: 140, h: 24, type: 'crumble' },
   { x: 1780, y: 540, w: 150, h: 24, type: 'fire' },
+  { x: 2000, y: 796, w: 80, h: 24, type: 'fan', moveRange: 420 },
   { x: 1980, y: 460, w: 140, h: 24, type: 'crumble' },
+  { x: 2200, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 2250, y: 650, w: 260, h: 28, type: 'conveyor', conveyorDir: -1, conveyorSpeed: 4.0 },
   { x: 2560, y: 500, w: 150, h: 24, type: 'moving', baseX: 2560, baseY: 500, moveAxis: 'x', moveRange: 150, moveSpeed: 0.0031, movePhase: 0 },
   { x: 2800, y: 400, w: 200, h: 24, type: 'fire' },
+  { x: 3080, y: 796, w: 80, h: 24, type: 'fan', moveRange: 540 },
   { x: 3080, y: 310, w: 170, h: 24, type: 'stone' },
   { x: 3340, y: 650, w: 260, h: 28, type: 'conveyor', conveyorDir: 1, conveyorSpeed: 4.0 },
+  { x: 3300, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 3640, y: 540, w: 150, h: 24, type: 'moving', baseX: 3640, baseY: 540, moveAxis: 'y', moveRange: 150, moveSpeed: 0.0033, movePhase: 1.0 },
   { x: 3880, y: 440, w: 200, h: 24, type: 'fire' },
+  { x: 4140, y: 796, w: 80, h: 24, type: 'fan', moveRange: 520 },
   { x: 4130, y: 340, w: 180, h: 24, type: 'stone' },
+  { x: 4320, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 4380, y: 630, w: 260, h: 28, type: 'conveyor', conveyorDir: -1, conveyorSpeed: 4.0 },
   { x: 4680, y: 520, w: 150, h: 24, type: 'moving', baseX: 4680, baseY: 520, moveAxis: 'x', moveRange: 150, moveSpeed: 0.0032, movePhase: 0 },
   { x: 4920, y: 410, w: 200, h: 24, type: 'fire' },
+  { x: 5050, y: 796, w: 80, h: 24, type: 'fan', moveRange: 380 },
   { x: 5120, y: 680, w: 400, h: 32, type: 'fire' },
   { x: 5180, y: 520, w: 280, h: 26, type: 'stone' },
 ];
@@ -1271,7 +1344,9 @@ export const STAGE20_PLATFORMS: Platform[] = [
   // Gerbang arena boss Primordial Void God
   { x: 4520, y: 480, w: 240, h: 26, type: 'crumble' },
   { x: 4820, y: 580, w: 240, h: 26, type: 'conveyor', conveyorDir: 1, conveyorSpeed: 3.5 },
+  { x: 5000, y: 798, w: 64, h: 22, type: 'bounce' },
   { x: 5080, y: 680, w: 460, h: 36, type: 'stone' },
+  { x: 5220, y: 658, w: 64, h: 22, type: 'bounce' },
   { x: 5160, y: 500, w: 300, h: 28, type: 'roof' },
 ];
 
@@ -1467,23 +1542,41 @@ export function createStagePowerUps(stage: number): StagePowerUp[] {
       : stage >= 11
       ? ['blaster', 'speed', 'star', 'blaster', 'speed']
       : ['blaster', 'star', 'blaster', 'star', 'blaster'];
-  const posList: Array<[number, number]> = [
-    [360, 580],
-    [1810, 270],
-    [2840, 280],
-    [3720, 320],
-    [4620, 160],
-    [4760, 760],
-  ];
-  return posList.map((pos, i) => ({
-    id: `pu_s${stage}_${i + 1}`,
-    stage,
-    kind: kinds[i % kinds.length],
-    x: pos[0],
-    y: pos[1],
-    w: 36,
-    h: 36,
-  }));
+  const stagePlats = STAGE_PLATFORM_MAP[stage] ?? STAGE1_PLATFORMS;
+  const xTargets = [360, 1810, 2840, 3720, 4560, 4760];
+
+  return xTargets.map((xTarget, i) => {
+    // Terakhir (x=4760) sengaja di ground sebelum boss arena agar mudah diambil saat melawan boss
+    let px = xTarget;
+    let py = 760;
+    if (i < xTargets.length - 1) {
+      let bestPlat: Platform | null = null;
+      let bestDist = Infinity;
+      for (const pl of stagePlats) {
+        if (['ground', 'spike', 'fire', 'thunder', 'bounce', 'fan'].includes(pl.type)) continue;
+        const center = pl.x + pl.w / 2;
+        const dist = Math.abs(center - xTarget);
+        if (dist <= 220 && dist < bestDist) {
+          bestDist = dist;
+          bestPlat = pl;
+        }
+      }
+      if (bestPlat) {
+        px = Math.round(Math.max(bestPlat.x + 12, Math.min(bestPlat.x + bestPlat.w - 48, bestPlat.x + bestPlat.w / 2 - 18)));
+        const platY = bestPlat.moveAxis === 'y' ? (bestPlat.baseY ?? bestPlat.y) : bestPlat.y;
+        py = Math.max(240, platY - 56);
+      }
+    }
+    return {
+      id: `pu_s${stage}_${i + 1}`,
+      stage,
+      kind: kinds[i % kinds.length],
+      x: px,
+      y: py,
+      w: 36,
+      h: 36,
+    };
+  });
 }
 
 // =========================================================================
